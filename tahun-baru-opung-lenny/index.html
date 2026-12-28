@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Tahun Baru - Pomparan Opung Lenny</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    min-height:100vh; overflow-x:hidden; color:#f4f1ff;
+    font-family:'Nunito',sans-serif;
+    background:linear-gradient(180deg,#02030d 0%,#0a0e2a 55%,#1b1240 100%) fixed;
+  }
+  body.pembuka-aktif { overflow:hidden; }
+
+  /* langit: bintang & kembang api latar */
+  #bintang, #langit { position:fixed; inset:0; pointer-events:none; }
+  #bintang { z-index:0; }
+  #langit { z-index:1; width:100%; height:100%; }
+  .bintang {
+    position:absolute; width:2px; height:2px; border-radius:50%; background:#fff;
+    animation:kelip 3s ease-in-out infinite;
+  }
+  @keyframes kelip { 50% { opacity:.15; } }
+
+  /* animasi pembuka 1 layar penuh */
+  #pembuka { position:fixed; inset:0; z-index:10; background:#01020a; transition:opacity 1s; }
+  #pembuka.hilang { opacity:0; pointer-events:none; }
+  #kanvasPembuka { width:100%; height:100%; display:block; }
+  #lewati {
+    position:absolute; right:16px; bottom:16px; cursor:pointer;
+    background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.35);
+    border-radius:50px; padding:.5rem 1.2rem; font:inherit; font-size:.85rem;
+  }
+
+  main {
+    position:relative; z-index:2; max-width:760px; margin:0 auto;
+    padding:3rem 16px 4rem; text-align:center;
+    opacity:0; transform:translateY(30px); transition:opacity 1.2s, transform 1.2s;
+  }
+  main.tampil { opacity:1; transform:none; }
+
+  h1 {
+    font-family:'Cinzel',serif; font-weight:900; line-height:1.25;
+    font-size:clamp(1.8rem,6.5vw,3.3rem);
+    background:linear-gradient(90deg,#ffd76a,#fff4c2,#ff8fd0,#8fd8ff,#ffd76a);
+    background-size:300% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:kilau 7s linear infinite;
+    filter:drop-shadow(0 0 14px rgba(255,200,90,.45));
+  }
+  @keyframes kilau { to { background-position:300% 0; } }
+
+  .foto {
+    margin:2rem auto; padding:6px; border-radius:22px;
+    background:linear-gradient(135deg,#ffd76a,#ff5fa8,#6ec8ff);
+    box-shadow:0 0 45px rgba(130,110,255,.45);
+  }
+  .foto img { display:block; width:100%; border-radius:17px; }
+
+  .pesan {
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,215,106,.35);
+    border-radius:22px; padding:1.6rem; line-height:1.9; font-size:1.05rem;
+    overflow-wrap:anywhere; backdrop-filter:blur(8px);
+  }
+
+  /* ===== nuansa Batak: merah, hitam, putih ===== */
+  .ulos {
+    height:30px; border-block:3px solid #f4ead8;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 2l10 10-10 10L2 12z' fill='%23111' stroke='%23f4ead8' stroke-width='2'/%3E%3Cpath d='M12 8l4 4-4 4-4-4z' fill='%23ffd76a'/%3E%3C/svg%3E") repeat-x center,
+      linear-gradient(#111 0 3px,#a3121f 3px 9px,#f4ead8 9px 11px,#a3121f 11px 13px,#111 13px 17px,#a3121f 17px 19px,#f4ead8 19px 21px,#a3121f 21px);
+  }
+  .atas { position:relative; z-index:2; }
+  .rumah { display:block; width:min(270px,70vw); margin:0 auto .8rem; }
+  .horas { font-family:'Cinzel',serif; font-weight:900; font-size:1.7rem; letter-spacing:.3em; color:#ffd76a; margin-bottom:.6rem; }
+  .gorga { display:block; width:100%; height:34px; margin:1.6rem 0; }
+  .foto { background:repeating-linear-gradient(45deg,#a3121f 0 10px,#111 10px 16px,#f4ead8 16px 20px,#111 20px 26px); padding:10px; box-shadow:0 0 45px rgba(200,30,45,.5); }
+  .pesan { border:2px solid #a3121f; box-shadow:inset 0 0 0 1px #f4ead8; }
+
+  /* ikon video + jendela video */
+  .ikon-video {
+    width:84px; height:84px; margin:2rem auto .6rem; display:grid; place-items:center; cursor:pointer;
+    border-radius:50%; border:3px solid #f4ead8; background:#a3121f; color:#fff;
+    box-shadow:0 0 0 5px #111,0 0 0 8px #a3121f; animation:denyut 1.8s ease-in-out infinite;
+  }
+  @keyframes denyut { 50% { transform:scale(1.09); } }
+  .label-ikon { font-size:.9rem; opacity:.8; margin-top:.8rem; }
+  #jendela {
+    position:fixed; inset:0; z-index:9; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:16px; background:rgba(2,3,13,.93);
+  }
+  #jendela video { max-width:100%; width:900px; max-height:75vh; border:3px solid #a3121f; border-radius:14px; background:#000; }
+  #tutup { margin-top:16px; cursor:pointer; font:inherit; color:#fff; background:#a3121f; border:2px solid #f4ead8; border-radius:50px; padding:.5rem 1.6rem; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body class="pembuka-aktif">
+
+<div id="bintang"></div>
+<canvas id="langit"></canvas>
+
+<div id="pembuka">
+  <canvas id="kanvasPembuka"></canvas>
+  <button id="lewati">Lewati ›</button>
+</div>
+
+<div class="ulos atas"></div>
+
+<main id="isi">
+  <svg class="rumah" viewBox="0 0 300 190" role="img" aria-label="Rumah adat Batak">
+    <path d="M8 8C70 92 230 92 292 8L252 125H48Z" fill="#111" stroke="#f4ead8" stroke-width="3"/>
+    <path d="M40 46C95 98 205 98 260 46" fill="none" stroke="#a3121f" stroke-width="9"/>
+    <path d="M150 74L206 125H94Z" fill="#a3121f" stroke="#f4ead8" stroke-width="3"/>
+    <path d="M150 90l20 20-20 12-20-12z" fill="#111" stroke="#ffd76a" stroke-width="2"/>
+    <rect x="52" y="125" width="196" height="30" fill="#a3121f" stroke="#f4ead8" stroke-width="3"/>
+    <path d="M58 140l12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10" fill="none" stroke="#f4ead8" stroke-width="3"/>
+    <path d="M66 155v30M108 155v30M150 155v30M192 155v30M234 155v30" stroke="#f4ead8" stroke-width="8"/>
+  </svg>
+  <div class="horas">HORAS!</div>
+  <h1>SELAMAT TAHUN BARU UNTUK POMPARAN OPUNG LENNY</h1>
+  <svg class="gorga" aria-hidden="true"><defs><pattern id="g1" width="64" height="34" patternUnits="userSpaceOnUse"><g fill="none" stroke-linecap="round"><path d="M0 17C8 2 24 2 32 17S56 32 64 17" stroke="#c51f2d" stroke-width="5"/><path d="M16 9c9-4 13 9 4 10-5 0-6-6-1-6M48 25c-9 4-13-9-4-10 5 0 6 6 1 6" stroke="#f4ead8" stroke-width="2.2"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#g1)"/></svg>
+
+  <div class="foto">
+    <img src="assets/foto.jpg" alt="Foto keluarga besar Opung Lenny">
+  </div>
+
+  <!-- GANTI kalimat di bawah ini dengan ucapanmu -->
+  <p class="pesan">ugfuigeugfiahfiahfihfiaifaifoauebfiulabgubglubero;guhoaguabjabuoabguoabguarguaruoawguorudbsgjlbsjlbsdvjbdjbdjbdjbgakjbourbguofbjbjosbguoabguobrguobruogbuobdbgjbgububgur</p>
+
+  <svg class="gorga" aria-hidden="true"><defs><pattern id="g2" width="64" height="34" patternUnits="userSpaceOnUse"><g fill="none" stroke-linecap="round"><path d="M0 17C8 2 24 2 32 17S56 32 64 17" stroke="#c51f2d" stroke-width="5"/><path d="M16 9c9-4 13 9 4 10-5 0-6-6-1-6M48 25c-9 4-13-9-4-10 5 0 6 6 1 6" stroke="#f4ead8" stroke-width="2.2"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#g2)"/></svg>
+
+  <button class="ikon-video" id="tombolVideo" aria-label="Putar video ucapan">
+    <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2.5"/><path d="M16 11l6-4v10l-6-4z"/></svg>
+  </button>
+  <p class="label-ikon">Video Ucapan</p>
+</main>
+
+<div class="ulos atas"></div>
+
+<div id="jendela" role="dialog" aria-modal="true" aria-label="Video ucapan" hidden>
+  <video id="video" src="assets/video.mp4" poster="assets/sampul.jpg" controls playsinline preload="metadata"></video>
+  <button id="tutup">✖ Tutup</button>
+</div>
+
+<script>
+const WARNA = ['#ff4d6d','#ffd23f','#3ee6a8','#4cc9ff','#b77bff','#ff8a3d','#ff6ad5','#ffffff'];
+const acak = (a,b) => a + Math.random()*(b-a);
+const pilih = () => WARNA[Math.floor(Math.random()*WARNA.length)];
+
+/* bintang */
+for (let i=0;i<110;i++){
+  const s=document.createElement('i'); s.className='bintang';
+  s.style.cssText=`left:${acak(0,100)}%;top:${acak(0,100)}%;animation-delay:${acak(0,3)}s;opacity:${acak(.3,.9)}`;
+  document.getElementById('bintang').appendChild(s);
+}
+
+/* mesin kembang api */
+function kembangApi(kanvas, opsi){
+  const c=kanvas.getContext('2d');
+  let w,h,roket=[],partikel=[],jeda=0,jalan=true,lalu=performance.now();
+  function ukur(){
+    const d=Math.min(devicePixelRatio||1,2);
+    w=kanvas.clientWidth; h=kanvas.clientHeight;
+    kanvas.width=w*d; kanvas.height=h*d; c.setTransform(d,0,0,d,0,0);
+  }
+  addEventListener('resize',ukur); ukur();
+
+  function luncurkan(){
+    roket.push({x:acak(w*.08,w*.92), y:h, ty:acak(h*.08,h*.65), warna:pilih()});
+  }
+  function meledak(x,y,warna){
+    const n=opsi.jumlah, daya=Math.min(w,700)/110*opsi.besar, warna2=pilih();
+    for(let i=0;i<n;i++){
+      const sudut=Math.PI*2*i/n, v=daya*acak(.35,1);
+      partikel.push({x,y,vx:Math.cos(sudut)*v,vy:Math.sin(sudut)*v,umur:1,
+        pudar:acak(.009,.018),warna:i%3?warna:warna2});
+    }
+  }
+  function gambar(t){
+    if(!jalan) return;
+    const k=Math.min((t-lalu)/16.7,3); lalu=t;
+    /* jejak memudar tanpa menutupi latar */
+    c.globalCompositeOperation='destination-out';
+    c.fillStyle=`rgba(0,0,0,${.2*k})`; c.fillRect(0,0,w,h);
+    c.globalCompositeOperation='lighter';
+
+    jeda-=k;
+    if(jeda<=0){ luncurkan(); jeda=opsi.jeda*acak(.6,1.4); }
+
+    roket=roket.filter(r=>{
+      r.y-=h/55*k;
+      c.fillStyle=r.warna; c.beginPath(); c.arc(r.x,r.y,2.5,0,7); c.fill();
+      if(r.y<=r.ty){ meledak(r.x,r.y,r.warna); return false; }
+      return true;
+    });
+    partikel=partikel.filter(p=>{
+      p.vx*=Math.pow(.97,k); p.vy=p.vy*Math.pow(.97,k)+.05*k;
+      p.x+=p.vx*k; p.y+=p.vy*k; p.umur-=p.pudar*k;
+      if(p.umur<=0) return false;
+      c.globalAlpha=p.umur; c.fillStyle=p.warna;
+      c.beginPath(); c.arc(p.x,p.y,opsi.titik*(.5+p.umur),0,7); c.fill();
+      c.globalAlpha=1;
+      return true;
+    });
+    requestAnimationFrame(gambar);
+  }
+  requestAnimationFrame(gambar);
+
+  return {
+    serentak(n){ for(let i=0;i<n;i++) meledak(acak(w*.05,w*.95), acak(h*.05,h*.95), pilih()); },
+    berhenti(){ jalan=false; }
+  };
+}
+
+/* pembuka: petasan meriah memenuhi layar */
+const LAMA_PEMBUKA = 5500; /* milidetik */
+const pembuka=document.getElementById('pembuka');
+const meriah=kembangApi(document.getElementById('kanvasPembuka'),{jeda:7,jumlah:90,besar:1.25,titik:2});
+const pewaktu=[
+  setTimeout(()=>meriah.serentak(5),200),
+  setTimeout(()=>meriah.serentak(8),2200),
+  setTimeout(()=>meriah.serentak(16),4200),
+  setTimeout(selesai,LAMA_PEMBUKA)
+];
+let sudah=false;
+function selesai(){
+  if(sudah) return; sudah=true;
+  pewaktu.forEach(clearTimeout);
+  pembuka.classList.add('hilang');
+  document.body.classList.remove('pembuka-aktif');
+  document.getElementById('isi').classList.add('tampil');
+  setTimeout(()=>{ meriah.berhenti(); pembuka.remove(); },1100);
+  kembangApi(document.getElementById('langit'),{jeda:75,jumlah:45,besar:.8,titik:1.3});
+}
+document.getElementById('lewati').onclick=selesai;
+
+/* ikon video */
+const tombol=document.getElementById('tombolVideo');
+const jendela=document.getElementById('jendela');
+const video=document.getElementById('video');
+const tutup=document.getElementById('tutup');
+function tutupVideo(){ video.pause(); jendela.hidden=true; document.body.style.overflow=''; tombol.focus(); }
+tombol.onclick=()=>{ jendela.hidden=false; document.body.style.overflow='hidden'; tutup.focus(); video.play().catch(()=>{}); };
+tutup.onclick=tutupVideo;
+jendela.onclick=e=>{ if(e.target===jendela) tutupVideo(); };
+addEventListener('keydown',e=>{ if(e.key==='Escape' && !jendela.hidden) tutupVideo(); });
+</script>
+</body>
+</html>
